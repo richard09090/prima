@@ -2,95 +2,89 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <!-- Esto hace que se vea perfecto y sin zoom raro en el celular -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Para mi Iris ⚡💜</title>
-    <!-- Fuente moderna y eléctrica de Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="estilos.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta Interactiva — 20 Preguntas, Logros y Mensajes Especiales</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <main class="app-card">
+        <!-- CABECERA Y PROGRESO -->
+        <header class="top-header">
+            <div class="header-left">
+                <span id="question-counter" class="badge">Pregunta 1 de 20</span>
+                <span id="block-pill" class="block-pill">Bloque 1 de 4</span>
+            </div>
+            <span id="live-score" class="score-pill">⭐ 0 / 100 pts</span>
+        </header>
 
-    <!-- Fondo animado con partículas eléctricas -->
-    <canvas id="fondo-electrico"></canvas>
-
-    <!-- PANTALLA 1: PORTADA -->
-    <section id="pantalla-inicio" class="pantalla activa">
-        <div class="contenedor-vidrio">
-            <div class="insignia-neon">⚡ CONEXIÓN ESPECIAL ⚡</div>
-            <!-- EDITAR TEXTO AQUÍ -->
-            <h1 class="titulo-electrico">PARA IRIS</h1>
-            <p class="subtitulo">Un recorrido eléctrico hecho especialmente para vos, mi prima favorita.</p>
-            <button id="btn-empezar" class="boton-neon">ACTIVAR ENERGÍA ⚡</button>
+        <div class="progress-wrap">
+            <div id="progress-bar" class="progress-fill"></div>
         </div>
-    </section>
 
-    <!-- PANTALLA 2: MENSAJES DESBLOQUEABLES -->
-    <section id="pantalla-mensajes" class="pantalla">
-        <div class="contenedor-vidrio">
-            <h2 class="titulo-seccion">NÚCLEOS DE MEMORIA</h2>
-            <p class="instruccion">Tocá cada botón para liberar el mensaje</p>
+        <!-- PANTALLA DE INICIO -->
+        <section id="start-screen" class="screen">
+            <div class="hero-icon">📋</div>
+            <h1>Encuesta & Logros</h1>
+            <p class="subtitle">
+                20 preguntas divididas en 4 bloques de 5. Las puntuaciones no son obvias, así que elegí con instinto y descubrí qué logro y mensaje te toca al final.
+            </p>
 
-            <div class="lista-tarjetas">
-                <!-- TARJETA 1 -->
-                <div class="tarjeta-energia" data-indice="0">
-                    <div class="tarjeta-frente">⚡ 01. DESDE CHICOS</div>
-                    <div class="tarjeta-contenido oculto">
-                        <!-- EDITAR TEXTO AQUÍ -->
-                        <p>Desde que somos chicos siempre fuiste mi persona favorita. No importa cuánto pase el tiempo, ese cariño sigue intacto.</p>
-                    </div>
-                </div>
-
-                <!-- TARJETA 2 -->
-                <div class="tarjeta-energia" data-indice="1">
-                    <div class="tarjeta-frente">💜 02. LO QUE SIENTO</div>
-                    <div class="tarjeta-contenido oculto">
-                        <!-- EDITAR TEXTO AQUÍ -->
-                        <p>Te amo demasiado, en serio. Sos única y tenerte en mi vida es de las mejores cosas que me pasaron.</p>
-                    </div>
-                </div>
-
-                <!-- TARJETA 3 -->
-                <div class="tarjeta-energia" data-indice="2">
-                    <div class="tarjeta-frente">✨ 03. TE EXTRAÑO</div>
-                    <div class="tarjeta-contenido oculto">
-                        <!-- EDITAR TEXTO AQUÍ -->
-                        <p>Te extraño un montón y siempre estás en mi cabeza. Quería hacerte algo distinto para que nunca te olvides de lo mucho que valés para mí.</p>
-                    </div>
-                </div>
+            <div class="name-box">
+                <label for="player-name-input">¿Cómo te llamás o con qué nombre entrás?</label>
+                <input
+                    type="text"
+                    id="player-name-input"
+                    placeholder="Escribí tu nombre..."
+                    maxlength="40"
+                    autocomplete="off"
+                >
+                <p id="name-hint" class="name-hint"></p>
             </div>
 
-            <button id="btn-ir-juego" class="boton-neon oculto">ÚLTIMO DESAFÍO 🔥</button>
-        </div>
-    </section>
+            <button id="start-btn" class="btn-primary">Comenzar encuesta</button>
+        </section>
 
-    <!-- PANTALLA 3: EL JUEGO IMPOSIBLE -->
-    <section id="pantalla-juego" class="pantalla">
-        <div class="hud-juego">
-            <!-- EDITAR TEXTO DEL DESAFÍO AQUÍ -->
-            <p id="texto-desafio" class="alerta-desafio">¡ESQUIVÁ LOS RAYOS!</p>
-            <span id="contador-tiempo">0.0s</span>
-        </div>
-        <canvas id="canvas-juego"></canvas>
-        <p class="ayuda-tactil">Deslizá el dedo por la pantalla para mover tu corazón 💜</p>
-    </section>
+        <!-- PANTALLA DE PREGUNTA -->
+        <section id="quiz-screen" class="screen hidden">
+            <div id="category-tag" class="category-tag">BLOQUE • TEMÁTICA</div>
+            <h2 id="question-text" class="question-title">¿Cargando pregunta?</h2>
 
-    <!-- PANTALLA 4: FINAL / RECLAMO -->
-    <section id="pantalla-final" class="pantalla">
-        <div class="contenedor-vidrio borde-intenso">
-            <div class="icono-final">⚡💜⚡</div>
-            <!-- EDITAR TEXTO DEL REMATE AQUÍ -->
-            <h1 class="titulo-reclamo">¡PERDISTE!</h1>
-            <p class="frase-reclamo">Si perdés esto... ¡SOS MÍA! 😏⚡<br><span class="deah">te voy a reclamar para mi nomas jajaja)</span></p>
-            
-            <div class="carta-final">
-                <!-- EDITAR CARTA FINAL AQUÍ -->
-                <p>Hablando en serio, Iris: te amo con todo mi corazón, te extraño muchísimo y siempre vas a ser mi prima favorita. Gracias por existir.</p>
+            <div id="options-list" class="options-list"></div>
+
+            <div id="feedback-box" class="feedback-box hidden">
+                <p id="feedback-text"></p>
+                <button id="next-btn" class="btn-secondary">Siguiente →</button>
+            </div>
+        </section>
+
+        <!-- PANTALLA FINAL CON PREMIOS Y MENSAJES -->
+        <section id="result-screen" class="screen hidden">
+            <div id="achievement-badge" class="achievement-badge">🏆</div>
+            <div id="achievement-tier" class="tier-label">PREMIO GENERAL</div>
+            <h2 id="achievement-title" class="result-title">Título del premio</h2>
+            <p id="score-summary" class="score-summary">Puntaje final: 0 de 100 puntos</p>
+
+            <blockquote id="achievement-quote" class="quote-box">
+                "Frase según el puntaje."
+            </blockquote>
+
+            <div id="secret-reward-box" class="secret-box hidden">
+                <div class="secret-header">🕵️ Premio Secreto Desbloqueado</div>
+                <strong id="secret-title"></strong>
+                <p id="secret-desc"></p>
             </div>
 
-            <button id="btn-reiniciar" class="boton-secundario">Volver a jugar ↻</button>
-        </div>
-    </section>
+            <div id="special-person-box" class="special-box hidden">
+                <div id="special-header" class="special-header">✨ Mensaje Especial</div>
+                <div id="special-message" class="special-message"></div>
+                <p id="record-status" class="record-status hidden"></p>
+            </div>
+
+            <div id="achievement-reaction" class="reaction-note"></div>
+
+            <button id="restart-btn" class="btn-primary">Hacerla de nuevo</button>
+        </section>
+    </main>
 
     <script src="script.js"></script>
 </body>
